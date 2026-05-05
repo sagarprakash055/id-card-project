@@ -1,0 +1,96 @@
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    background-color: rgb(49, 62, 85);
+}
+.scene{
+    height: 450px;
+    width: 300px;
+    perspective: 1000px;
+    transition: transform 0.3s ease;
+}
+
+.card{
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.face{
+    position:absolute;
+    backface-visibility: hidden;
+     width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start ;
+   align-items: center;
+   background-color: antiquewhite;
+   gap: 8px;
+   padding: 20px;
+   box-sizing: border-box;
+}
+
+.front p:first-of-type {
+    margin-bottom: 30px;
+}
+.front img{
+    height: 100px;
+    width: 100px;
+    object-fit: cover;
+    border-radius: 10%;
+    border: 3px solid black;
+    
+}
+
+.back{
+    transform: rotateY(180deg);
+}
+.card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+#btn{
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    background-color: rgb(102, 102, 176);
+    color: aliceblue;
+    border-radius: 10% ;
+}
+
+.back p{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.front h5, .front p{
+    margin: 0;
+}
+
+.hey{
+    margin: 0;
+}
+
+.scene:hover{
+    transform: translateY(-15px);
+}
+.scene:hover .face {
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.4);
+    transition: box-shadow 0.3s ease;
+}
+@media (max-width: 400px){
+    .scene{
+        transform: scale(0.5);
+    }
+    .scene:hover{
+        transform: scale(0.5) translateY(-15px);
+    }
+}
